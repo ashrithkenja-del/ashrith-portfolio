@@ -1,0 +1,405 @@
+/* ====== Base ====== */
+:root {
+  /* Palette matched to your photo */
+  --bg: #F5F7FA;      /* page background (cool light) */
+  --ink: #0F172A;     /* primary text (slate-900) */
+  --muted: #5B677A;   /* secondary text */
+  --line: #E3E8EF;    /* hairlines/cards */
+  --accent: #2C4A6E;  /* deep steel blue – your shirt */
+  --accent-2: #7FA089;/* soft sage – background trees */
+  --cream: #FFF5EE;   /* warm notice bg */
+
+  /* Spacing Scale */
+  --space-1: 12px;
+  --space-2: 24px;
+  --space-3: 48px;
+  --space-4: 72px;
+  --gutter: clamp(16px, 4vw, 72px);
+
+  /* Layout Widths */
+  --max: 1200px;      /* Added this missing variable */
+  --hero-overlay-top: 0.82; 
+  --hero-overlay-btm: 0.94;
+}
+
+/* Global font */
+body {
+  font: 16px/1.55 "Inter", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  background-color: var(--bg);
+  color: var(--ink);
+  margin: 0;
+  overflow-x: hidden; /* avoid horizontal scroll from 100vw */
+}
+
+/* Ensure headings/buttons/nav inherit Inter */
+h1, h2, h3, h4, h5, h6,
+.brand a, .menu a, .btn {
+  font-family: inherit;
+}
+
+/* If you ever experimented with other heading fonts, neutralize them */
+:where(h1, h2, h3, h4, h5, h6) {
+  font-family: inherit !important;
+}
+
+/* 2) Full-bleed (section spans the page edges) */
+.full-bleed {
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  width: 100vw;
+}
+
+.full-bleed > .wrapper {
+  max-width: var(--max);
+  padding-left: var(--space-2);
+  padding-right: var(--space-2);
+}
+
+/* Edge-to-edge rail: text | avatar */
+.hero-rail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+  max-width: 100vw;
+}
+
+/* Text grows, avatar stays fixed width */
+.hero-rail .text { flex: 1 1 auto; }
+.hero-rail .profile {
+  flex: 0 0 min(28vw, 320px);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  justify-self: end;
+}
+
+/* Avatar sizing for this area */
+.hero-rail .avatar {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 20px rgba(0,0,0,.08);
+}
+
+/* Stack on small screens */
+@media (max-width: 760px) {
+  .hero-rail { flex-direction: column; align-items: flex-start; }
+  .hero-rail .profile { width: min(60vw, 320px); }
+}
+
+/* Make buttons pick up the new accent */
+.btn {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+  background: transparent;
+  cursor: pointer;
+  position: relative; /* Ensure it sits above overlays */
+  z-index: 2;
+}
+.btn:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ===== Global layout rhythm ===== */
+.wrapper {
+  max-width: var(--max);
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 var(--space-2);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--space-2);
+}
+
+/* Consistent section spacing */
+.section { padding: var(--space-3) 0; }
+hr { border: none; border-top: 1px solid var(--line); margin: var(--space-3) 0; }
+
+/* ===== Typography rhythm ===== */
+body { line-height: 1.6; }
+h1 { margin: 0 0 var(--space-1); line-height: 1.15; }
+h2 { margin: 0 0 var(--space-1); line-height: 1.2; }
+h3 { margin: 0 0 8px; line-height: 1.25; }
+p, ul, ol, .notice { margin: 0 0 var(--space-1); }
+ul, ol { padding-left: 1.2rem; }
+.kicker { letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-size: .8rem; }
+
+/* Cards keep consistent gutters */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2); }
+.card .pad { padding: 16px; }
+@media (max-width: 900px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .cards { grid-template-columns: 1fr; } }
+
+/* Column helpers */
+.col-3 { grid-column: span 3; }
+.col-4 { grid-column: span 4; }
+.col-6 { grid-column: span 6; }
+.col-8 { grid-column: span 8; }
+.col-12 { grid-column: span 12; }
+@media (max-width: 900px) {
+  .col-8, .col-6, .col-4, .col-3 { grid-column: span 12; }
+}
+
+/* ====== Header / Nav ====== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 9;
+  background: rgba(246, 246, 246, .85);
+  backdrop-filter: saturate(1.2) blur(6px);
+  border-bottom: 1px solid var(--line);
+}
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+}
+.brand a {
+  font-weight: 700;
+  letter-spacing: .4px;
+  text-decoration: none;
+  color: var(--ink);
+}
+/* --- Brand with logo --- */
+.brand .brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: .4px;
+}
+
+.logo {
+  height: 28px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  filter: none;
+}
+
+@media (max-width: 480px) {
+  .brand-text { display: none; }
+}
+
+.menu { display: flex; gap: 18px; flex-wrap: wrap; }
+.menu a {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: .95rem;
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+.menu a:hover, .menu a[aria-current="page"] {
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  padding: calc(var(--space-4) + 14px) 0 var(--space-3);
+  border-bottom: 1px solid var(--line);
+  isolation: isolate;
+}
+.hero--bg {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+/* Softer/whiter overlay BEHIND the content */
+.hero--bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, var(--hero-overlay-top, .82)),
+    rgba(246, 246, 246, var(--hero-overlay-btm, .94))
+  );
+  pointer-events: none;
+}
+/* keep content above the overlay */
+.hero--bg > * { position: relative; z-index: 1; }
+
+/* ====== Cards / Sections ====== */
+.section { padding: 48px 0; }
+.section h2 { font-size: clamp(22px, 2.2vw, 34px); margin: 0 0 12px; }
+.section .sub { color: var(--muted); font-size: .95rem; margin-bottom: 18px; }
+
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.thumb {
+  aspect-ratio: 16/9;
+  background: linear-gradient(145deg, #efefef, #ffffff);
+  background-size: cover;
+  background-position: center;
+}
+.card .pad { padding: 16px; }
+.card h3 { font-size: 1.05rem; margin: 0 0 6px; }
+.meta { font-size: .86rem; color: var(--muted); }
+.tag {
+  display: inline-block;
+  font-size: .74rem;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  margin-right: 6px;
+  color: #444;
+}
+
+/* ====== Footer ====== */
+.footer {
+  margin-top: 48px;
+  padding: 24px 0 48px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+.footer .grid { align-items: flex-start; }
+.social a { margin-right: 12px; color: var(--ink); text-decoration: none; }
+small, .muted { color: var(--muted); font-size: .88rem; }
+
+/* ====== Article layout ====== */
+.article h1 { margin: 0 0 8px; }
+.article .lede { margin: 0 0 24px; }
+.article .body { column-width: 42ch; column-gap: 48px; }
+.figure {
+  margin: 16px 0;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.figure img { width: 100%; display: block; border-radius: 8px; }
+.caption { font-size: .85rem; color: var(--muted); margin-top: 6px; }
+
+/* ====== Utilities ====== */
+.inline { display: inline-flex; gap: 8px; align-items: center; }
+.notice {
+  background: var(--cream);
+  border: 1px dashed var(--line);
+  padding: 12px 16px;
+  border-radius: 12px;
+}
+
+/* ====== Responsive ====== */
+@media (max-width: 900px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .col-8, .col-6, .col-4, .col-3 { grid-column: span 12; }
+  .profile { order: -1; margin-bottom: 12px; }
+}
+@media (max-width: 560px) {
+  .menu { gap: 10px; }
+  .cards { grid-template-columns: 1fr; }
+}
+
+/* ===== Projects: modal (expanded card) ===== */
+.project-grid .card { cursor: pointer; }
+.project-grid .card:focus-within,
+.project-grid .card:hover {
+  box-shadow: 0 10px 24px rgba(0,0,0,.06);
+  transform: translateY(-1px);
+  transition: box-shadow .2s, transform .2s;
+}
+
+dialog.project-modal {
+  border: none;
+  border-radius: 16px;
+  padding: 0;
+  width: min(960px, 92vw);
+  max-height: 90vh;
+  box-shadow: 0 20px 60px rgba(0,0,0,.25);
+  background: #fff;
+  overflow: hidden;
+}
+dialog.project-modal::backdrop {
+  background: rgba(0,0,0,.45);
+  backdrop-filter: blur(2px);
+}
+
+.project-modal header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+.project-modal header h3 { margin: 0; font-size: 1.25rem; line-height: 1.2; }
+.project-modal .modal-body { padding: 18px 20px; overflow: auto; max-height: calc(90vh - 64px); }
+.project-modal .hero-img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  margin: 4px 0 12px 0;
+  display: block;
+}
+.project-modal .meta { margin: 8px 0 14px; }
+.modal-close {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 10px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+.modal-close:hover { background: #f7f7f7; }
+
+/* ===== Company logo chip ===== */
+.company-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.company-logo {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  display: block;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 4px;
+}
+
+.company-name {
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .company-logo { width: 28px; height: 28px; padding: 3px; border-radius: 6px; }
+  .company-name { font-size: .95rem; }
+}
+
+.tag + .tag { margin-left: 6px; }

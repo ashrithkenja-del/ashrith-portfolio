@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Ashrith Kenja - Portfolio (Construction + AI)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<header class="header">
+  <div class="wrapper nav">
+    <div class="brand">
+      <a class="brand-link" href="./" aria-label="Ashrith Kenja - Home">
+        <img class="logo" src="https://uploads.onecompiler.io/43x2jftae/43x2jgs4u/360_F_342717213_y9VGbYHJPb1dCVC3Vw6PUCVmhHBAoE0c-removebg-preview.png" alt="AK logo">
+        <span class="brand-text">Ashrith Kenja</span>
+      </a>
+    </div>
+    <nav class="menu">
+      <a aria-current="page" href="./">Home</a>
+      <a href="about.html">About</a>
+      <a href="work.html">Work</a>
+      <a href="ai.html">AI in Construction</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section
+    class="hero hero--bg full-bleed"
+    style="--hero-overlay-top:.85; --hero-overlay-btm:.95; background-image:url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1920&auto=format&fit=crop');">
+    <div class="hero-rail" style="--gutter:clamp(16px,4vw,72px)">
+      <div class="text">
+        <div class="kicker">Construction • Digital Delivery • AI</div>
+        <h1>Building better workflows for the built environment</h1>
+        <p class="lede">
+          Hello! My name is Ashrith Kenja. I’m a Construction Management grad student at ASU with a particular interest in retrofit, digital practice,
+          and AI copilots for preconstruction &amp; project controls. This site collects my projects,
+          weekly notes, and experiments <strong>bridging means &amp; methods</strong> with <strong>machine learning</strong>.
+        </p>
+        <p class="notice">
+          Currently: preparing for CAPM Certification • Developing a Preconstruction GPT • Case studies on training AI to execute Construction Estimation and Scheduling.
+        </p>
+        <p><a class="btn" href="work.html">See Work Experience</a></p>
+      </div>
+      <aside class="profile" style="justify-self:end; align-self:center;">
+        <img class="avatar" src="https://uploads.onecompiler.io/43x2jftae/43x2jgs4u/1758219145017.jpg" />
+      </aside>
+    </div>
+  </section>
+
+  <section class="section wrapper">
+    <h2>Featured Works</h2>
+    <p class="sub">A mix of academic, professional, and tooling projects.</p>
+
+    <div class="cards">
+      <a class="card" href="work.html#willis-tower-retrofit">
+        <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1561764351-8d3c65f7c4d9?q=80&w=1200&auto=format&fit=crop');"></div>
+        <div class="pad">
+          <h3>Willis Tower Retrofit - Performance &amp; Logistics Brief</h3>
+          <p class="meta"><span class="tag">Retrofit</span><span class="tag">Case Study</span>2024</p>
+          <p>Deep-dive memo on envelope/MEP upgrades and constructability sequencing in an active icon.</p>
+        </div>
+      </a>
+
+      <a class="card" href="ai.html#preconai-preconstruction-gpt-copilot-prototype">
+        <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=1200&auto=format&fit=crop');"></div>
+        <div class="pad">
+          <h3>PreConAI - Preconstruction GPT Copilot (Prototype)</h3>
+          <p class="meta"><span class="tag">AI</span><span class="tag">preconstruction</span>2025</p>
+          <p>Risk-focused CSI/AIA outputs, auto-compliance checks, default reports; copilot for preconstruction workflows.</p>
+        </div>
+      </a>
+
+      <a class="card" href="work.html#hdd-field-guide">
+        <div class="thumb" style="background-image:url('https://media.istockphoto.com/id/1352866209/photo/horizontal-directional-drilling-technology-aerial-view-of-drilling-machine-work-process.jpg?s=1024x1024&w=is&k=20&c=hMFjTLYxRVdLGw3k4FqkxSQYEcCTJN5cZViVvDpPWSE=');"></div>
+        <div class="pad">
+          <h3>Horizontal Directional Drilling - Field Guide</h3>
+          <p class="meta"><span class="tag">Trenchless</span><span class="tag">QA/QC</span>2025</p>
+          <p>Concise guide to planning, fluids, inadvertent returns, and quality tracking.</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section id="contact" class="section wrapper grid">
+    <div class="col-6">
+      <h2>Contact</h2>
+      <p class="sub">Collaborations, internships, and research chats welcome.</p>
+      <p>Email: <a href="mailto:akenja@asu.edu">akenja@asu.edu</a></p>
+      <p class="inline">
+        <a class="btn" href="about.html">About me</a>
+        <a class="btn" href="ai.html">AI Weekly</a>
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrapper grid">
+    <div class="col-6"><small>© <span id="y">2025</span> Ashrith Kenja</small></div>
+    <div class="col-6 social" style="text-align:right">
+      <a href="#" title="LinkedIn">LinkedIn</a>
+      <a href="#" title="GitHub">GitHub</a>
+      <a href="#" title="Instagram">Instagram</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
